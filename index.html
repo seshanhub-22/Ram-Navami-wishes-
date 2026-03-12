@@ -1,0 +1,296 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Raman Navami 2026</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  text-align:center;
+  background: linear-gradient(135deg,#ff0080,#ff8c00,#40e0d0,#ff0080);
+  background-size:400% 400%;
+  animation:gradientBG 10s ease infinite;
+  padding:20px;
+  color:white;
+  overflow-x:hidden;
+  position:relative;
+}
+
+.drop{
+  position:fixed;
+  top:-20px;
+  border-radius:50%;
+  opacity:0.8;
+  animation:fall linear infinite;
+  z-index:0;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+  }
+}
+
+@keyframes gradientBG{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.container{
+  width:100%;
+  max-width:420px;
+  backdrop-filter: blur(15px);
+  background: rgba(255,255,255,0.1);
+  border-radius:20px;
+  padding:20px;
+  box-shadow:0 0 25px rgba(0,0,0,0.3);
+  margin-top:20px;
+  position:relative;
+  z-index:2;
+}
+
+img{
+  width:100%;
+  max-width:300px;
+  height:auto;
+  display:block;
+  margin:0 auto 20px auto;
+  border-radius:15px;
+}
+
+.greeting{
+  font-size:20px;
+  font-weight:bold;
+  background: linear-gradient(90deg,#fff,#ffeb3b,#fff);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 15px rgba(255,255,255,0.6);
+  margin-bottom:20px;
+}
+
+input{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:30px;
+  outline:none;
+  font-size:16px;
+  margin-bottom:15px;
+  text-align:center;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  border-radius:30px;
+  border:2px solid white;
+  background:transparent;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+  margin-bottom:10px;
+}
+
+button:hover{
+  background:white;
+  color:#ff0080;
+  box-shadow:0 0 15px white;
+  transform:scale(1.05);
+}
+
+.whatsapp{
+  background:#25D366;
+  border:none;
+}
+
+.whatsapp:hover{
+  background:#1ebe5d;
+  color:white;
+}
+
+#audioText{
+  margin-top:10px;
+  font-size:14px;
+  cursor:pointer;
+  text-decoration:underline;
+}
+
+#customMessage{
+  margin-top:15px;
+  font-size:18px;
+  font-weight:bold;
+  min-height:40px;
+}
+
+footer{
+  margin-top:25px;
+  font-size:12px;
+  opacity:0.9;
+  position:relative;
+  z-index:2;
+  text-align:center;
+}
+
+.ad-button{
+  display:inline-block;
+  margin-top:15px;
+  padding:10px 18px;
+  background:white;
+  color:#ff0080;
+  border-radius:25px;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:13px;
+  transition:0.3s;
+}
+
+.ad-button:hover{
+  background:#ffeb3b;
+  transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <img src="ram.gif" alt="Happy Navami GIF">
+
+  <div class="greeting">
+    ✨ Ram Navami Welcome ! May this Navami bring joy, peace, and prosperity to all! ✨
+  </div>
+
+  <input type="text" id="nameInput" placeholder="Enter Your Name">
+
+  <button onclick="generateWish()">Generate Navami Wish</button>
+
+  <div id="customMessage"></div>
+
+  <button class="whatsapp" onclick="shareWhatsApp()">📲 Share on WhatsApp</button>
+
+  <div id="audioText" onclick="toggleAudio()">🔊 Tap anywhere to Start Music</div>
+
+</div>
+
+<footer>
+  Happy Ram Navami 2026 🎨 | Made with ❤️
+  
+  <br>
+
+  <!-- 🔥 Adstera Smartlink Button -->
+  <a href="https://unawarelimited.com/tmkmv7cxkp?key=e60d9c59ba61944da8c7156d27de624d"
+     target="_blank"
+     class="ad-button">
+     🎁 GET NOW SPECIAL NAVAMI OFFER 
+  </a>
+
+</footer>
+
+<!-- 🔥 Adsterra Banner Ad -->
+<script>
+  atOptions = {
+    'key' : 'f5fc3136763f9a01bac95cc9371b434c',
+    'format' : 'iframe',
+    'height' : 300,
+    'width' : 160,
+    'params' : {}
+  };
+</script>
+<script src="https://directoryeditorweep.com/f5fc3136763f9a01bac95cc9371b434c/invoke.js"></script>
+
+<audio id="bgMusic" src="song.mp3" loop></audio>
+
+<script>
+const music = document.getElementById("bgMusic");
+const audioText = document.getElementById("audioText");
+music.volume = 0.5;
+
+let musicStarted = false;
+
+function startMusic(){
+  if(!musicStarted){
+    music.play().then(()=>{
+      musicStarted = true;
+      audioText.innerHTML = "🔊 Mute Music";
+    }).catch(()=>{});
+  }
+}
+
+document.body.addEventListener("click", startMusic);
+
+function toggleAudio(){
+  if(music.paused){
+    music.play();
+    audioText.innerHTML = "🔊 Mute Music";
+  } else {
+    music.pause();
+    audioText.innerHTML = "🔈 Unmute Music";
+  }
+}
+
+function generateWish(){
+  startMusic();
+  const name = document.getElementById("nameInput").value.trim();
+  const messageDiv = document.getElementById("customMessage");
+
+  if(name === ""){
+    messageDiv.innerHTML = "Please enter your name first!";
+    return;
+  }
+
+  const message = `NAVAMI WISHES from ${name}! 🎉 Wishing you happiness and blessings!`;
+  messageDiv.innerHTML = message;
+}
+
+function shareWhatsApp(){
+  startMusic();
+  const name = document.getElementById("nameInput").value.trim();
+  if(name === ""){
+    alert("Please enter your name first!");
+    return;
+  }
+
+  const message = `Navami Wishes  from ${name}! 🎉 Wishing you happiness and blessings! %0A%0ACheck this out: ${window.location.href}`;
+  window.open("https://wa.me/?text=" + message, "_blank");
+}
+
+const colors = ["#ff0080","#ffeb3b","#40e0d0","#ff5722","#9c27b0","#00ffcc"];
+
+function createDrop(){
+  const drop = document.createElement("div");
+  drop.classList.add("drop");
+  drop.style.left = Math.random() * window.innerWidth + "px";
+  drop.style.background = colors[Math.floor(Math.random()*colors.length)];
+  drop.style.animationDuration = (2 + Math.random()*3) + "s";
+  const size = (8 + Math.random()*10) + "px";
+  drop.style.width = size;
+  drop.style.height = size;
+  document.body.appendChild(drop);
+
+  setTimeout(() => {
+    drop.remove();
+  }, 5000);
+}
+
+setInterval(createDrop, 200);
+</script>
+
+</body>
+</html>
